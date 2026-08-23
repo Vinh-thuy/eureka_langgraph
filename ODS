@@ -1,0 +1,382 @@
+# Twin — Products, Core Capabilities & Services
+
+## 1. Purpose
+
+Twin is structured around three complementary layers:
+
+1. **Products** — the technology foundations provided by Twin.
+2. **Core Capabilities** — the key capabilities enabled by the Twin ecosystem.
+3. **Services** — how Twin supports franchises in designing, building, operating and scaling their solutions.
+
+The objective is to keep the model simple and understandable while providing a structure that can progressively evolve as Twin matures.
+
+---
+
+# 2. Twin Products
+
+## 2.1 Twin Experience
+
+**Purpose:** Provide a consistent and evolutive user experience to access and interact with Twin solutions.
+
+Twin Experience covers the interaction layer between users and Twin capabilities.
+
+Key areas include:
+
+- User interfaces
+- Conversational experiences
+- Interaction with agents
+- Human-in-the-loop mechanisms
+- Consistent UX/UI patterns
+- Integration of Twin experiences into existing applications
+
+---
+
+## 2.2 Twin Agentic Platform
+
+**Purpose:** Define and provide the architecture, standards and capabilities required to design, build, register, orchestrate and execute agentic solutions.
+
+Key areas include:
+
+- Agent development
+- Agent orchestration
+- Agent lifecycle
+- Skills and tools
+- MCP and API integration
+- Agent registration and discovery
+- Context management
+- Model integration
+- Agent evaluation and observability
+- Agent execution environment
+
+---
+
+## 2.3 Twin Knowledge Management System — Twin KMS
+
+**Purpose:** Enable franchises to manage their knowledge and make it usable by Twin solutions with a high level of autonomy.
+
+Key areas include:
+
+- Knowledge bases
+- Document and content management
+- Knowledge ingestion
+- Metadata and taxonomy
+- Content validation
+- Knowledge lifecycle
+- Retrieval and RAG capabilities
+- Knowledge access and exposure to agents
+
+---
+
+## 2.4 Twin Knowledge Graph Platform
+
+**Purpose:** Represent and exploit, in a governed way, the objects, relationships and dependencies required to provide Twin with operational context.
+
+Key areas include:
+
+- Business and IT entities
+- Relationships and dependencies
+- Ontologies
+- Semantic context
+- Operational context
+- Graph-based reasoning
+- Data and knowledge relationships
+- Governed access to contextual information
+
+---
+
+# 3. Twin Core Capabilities
+
+Twin Products collectively enable a set of core capabilities.
+
+These capabilities describe **what Twin enables**, rather than how Twin teams support franchises.
+
+## 3.1 Build & Run Agents
+
+Develop, publish, orchestrate and operate specialized AI agents.
+
+Examples:
+
+- Specialized agents
+- Agent workflows
+- Skills
+- Tools
+- Agent orchestration
+- Agent lifecycle management
+
+Primarily supported by:
+
+**Twin Agentic Platform**
+
+---
+
+## 3.2 Manage & Share Knowledge
+
+Centralize, structure, validate and distribute the knowledge required by AI agents.
+
+Examples:
+
+- Knowledge bases
+- Validated content
+- Documentation
+- Metadata
+- Retrieval
+- Knowledge lifecycle
+
+Primarily supported by:
+
+**Twin KMS**
+
+---
+
+## 3.3 Connect & Contextualize
+
+Connect applications, data, services and enterprise concepts in order to provide agents with the context required for reasoning and action.
+
+This capability combines several mechanisms depending on the use case:
+
+- APIs
+- MCP
+- Tools
+- Enterprise data
+- Business concepts
+- Relationships and dependencies
+- Knowledge Graph
+
+Primarily supported by:
+
+**Twin Agentic Platform**  
+**Twin Knowledge Graph Platform**
+
+> Important: technical connectivity and semantic contextualization are complementary but distinct concerns. The Knowledge Graph Platform should not be positioned as a generic enterprise integration platform.
+
+---
+
+## 3.4 Secure & Control Access
+
+Ensure that users and agents can only access the resources, knowledge, tools and actions they are authorized to use.
+
+Key areas include:
+
+- Identity
+- Authentication
+- Authorization
+- Access control
+- Agent permissions
+- Tool permissions
+- Data access
+- Traceability
+- Governance
+
+This capability is **transverse to all Twin Products** rather than a standalone product.
+
+---
+
+# 4. Twin Services
+
+Twin Services describe **how Twin supports franchises** throughout the lifecycle of a Twin solution.
+
+For the first version of the service offering, three service domains are proposed.
+
+---
+
+## 4.1 Twin Advisory & Design
+
+**Promise:** Help franchises identify, qualify and design the right Twin solution.
+
+Typical activities include:
+
+- Use case identification
+- Use case qualification
+- Feasibility assessment
+- Solution architecture
+- Agentic architecture
+- Knowledge strategy
+- Knowledge Graph strategy
+- Security and governance principles
+- Selection of Twin products and capabilities
+- Definition of the appropriate autonomy level
+- Target architecture
+- Implementation roadmap
+
+Typical outcome:
+
+**A clear and validated design for the Twin solution.**
+
+---
+
+## 4.2 Twin Build & Enable
+
+**Promise:** Help franchises build, integrate and adopt Twin solutions.
+
+Typical activities include:
+
+- Co-building
+- Agent development
+- Skills and tools implementation
+- MCP and API integration
+- Knowledge onboarding
+- Knowledge Base implementation
+- Knowledge Graph integration
+- Twin Experience integration
+- Reference implementations
+- Templates and reusable patterns
+- Industrialization
+- Documentation
+- Knowledge transfer
+- Training and enablement
+
+The objective is not necessarily for the central Twin team to build every solution.
+
+The preferred approach is:
+
+**Build together → industrialize → transfer → enable autonomy**
+
+Typical outcome:
+
+**A production-ready Twin solution and a franchise progressively able to operate independently.**
+
+---
+
+## 4.3 Twin Operate & Govern
+
+**Promise:** Ensure that Twin solutions remain trusted, secure, observable and effective once deployed.
+
+Typical activities include:
+
+- Production readiness
+- Agent evaluation
+- Quality controls
+- Security controls
+- Governance
+- Observability
+- Tracing
+- Monitoring
+- Incident management
+- Knowledge quality
+- Knowledge freshness
+- Graph quality
+- Performance optimization
+- Model optimization
+- Cost optimization
+- Continuous improvement
+
+This service can progressively include disciplines such as:
+
+- AgentOps
+- LLMOps
+- KnowledgeOps
+- GraphOps
+- AI FinOps
+
+Typical outcome:
+
+**A trusted and continuously improving Twin solution in production.**
+
+---
+
+# 5. Overall Model
+
+The proposed Twin model is therefore:
+
+## Products
+
+- **Twin Experience**
+- **Twin Agentic Platform**
+- **Twin Knowledge Management System**
+- **Twin Knowledge Graph Platform**
+
+## Core Capabilities
+
+- **Build & Run Agents**
+- **Manage & Share Knowledge**
+- **Connect & Contextualize**
+- **Secure & Control Access**
+
+## Services
+
+- **Advisory & Design**
+- **Build & Enable**
+- **Operate & Govern**
+
+---
+
+# 6. Positioning
+
+A simple way to describe the model is:
+
+> **Products define what Twin provides.**  
+> **Core Capabilities define what Twin enables.**  
+> **Services define how Twin supports franchises.**
+
+Twin therefore provides both the technology foundation and the expertise required to move from an initial AI opportunity to a trusted, operational and scalable enterprise solution.
+
+---
+
+# 7. Service Journey
+
+A typical franchise journey can be represented as:
+
+**Idea / Business Need**
+
+↓
+
+**Twin Advisory & Design**
+
+Identify the use case and define the solution.
+
+↓
+
+**Twin Build & Enable**
+
+Build, integrate and transfer the solution.
+
+↓
+
+**Twin Operate & Govern**
+
+Run, govern, observe and continuously improve the solution.
+
+---
+
+# 8. Evolution Principle
+
+This structure is intentionally simple for the first version.
+
+It is designed to evolve without changing the overall model.
+
+For example, future specialized services may progressively appear under the three main service domains:
+
+### Advisory & Design
+- AI Assessment
+- Architecture Review
+- Agentic Design
+- Knowledge Strategy
+
+### Build & Enable
+- Twin Factory
+- Agent Accelerator
+- Knowledge Onboarding
+- Twin Academy
+
+### Operate & Govern
+- Production Certification
+- AgentOps
+- KnowledgeOps
+- FinOps
+- Continuous Evaluation
+
+These capabilities should initially remain grouped under the three main service domains in order to limit complexity and cognitive overload.
+
+---
+
+# 9. Guiding Principle
+
+The first version of the Twin offering should prioritize:
+
+**Clarity over exhaustiveness.**
+
+The objective is to establish a simple mental model that can be understood quickly:
+
+**4 Products + 4 Core Capabilities + 3 Services**
+
+More detailed service offerings can be introduced progressively as Twin adoption and maturity increase.
