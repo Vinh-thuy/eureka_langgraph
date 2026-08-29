@@ -1,0 +1,54 @@
+Voici un document de cadrage technique prêt à être partagé avec votre équipe, un développeur ou un prestataire pour initier la conception de votre solution.
+Cadrage Technique : Découplage de l'Orchestration Agentique via DeepSeek Harness et LangGraph
+1. Contexte & Vision Globale
+Dans le cadre de l'écosystème Digital Twin (Twin), nous développons une plateforme d'intelligence distribuée composée de plusieurs modules (Twin Experience, Agentic Platform, Twin KMS, Knowledge Graph).
+Actuellement, l'exécution des agents repose sur une architecture LangGraph on-premise (air-gapped). Bien que LangGraph excelle dans l'exécution déterministe, contrôlée et auditable de tâches précises, son utilisation comme orchestrateur central unique ("God Agent") introduit une rigidité dans la gestion dynamique et asynchrone des flux d'événements.
+L'objectif est d'utiliser DeepSeek Harness comme point de pivot (Event Harness / Tableau Noir) pour la découverte et la coopération asynchrone, tout en conservant nos sous-agents LangGraph comme des workers d'exécution déterministes.
+2. Objectif du Projet (POC)
+Créer un connecteur / plugin sous DeepSeek Harness capable de communiquer avec notre instance LangGraph Server via ses interfaces distantes (API REST ou protocole A2A - Agent-to-Agent).
+   ┌──────────────────────────────────────────────────────────┐
+   │                   DEEPSEEK HARNESS                       │
+   │  • Orchestration événementielle & découverte dynamique    │
+   │  • Gestion asynchrone des intentions et des personas      │
+   └─────────────────────────────┬────────────────────────────┘
+                                 │
+                   [ Bus d'événements / Plugins ]
+                                 │
+         ┌───────────────────────┴───────────────────────┐
+         │ (HTTP REST / Protocole A2A)                   │
+         ▼                                               ▼
+┌───────────────────────────────┐       ┌───────────────────────────────┐
+│   Plugin Worker "Infra"       │       │   Plugin Worker "Graph/KMS"   │
+│   (Client API LangGraph)      │       │   (Client API LangGraph)      │
+└───────────────┬───────────────┘       └───────────────┬───────────────┘
+                │                                       │
+                ▼                                       ▼
+┌───────────────────────────────┐       ┌───────────────────────────────┐
+│   Agent LangGraph (Node A)    │       │   Agent LangGraph (Node B)    │
+│   • Exécution déterministe   │       │   • Traçabilité & Checkpoint  │
+│   • Environnement sécurisé    │       │   • Règles métier strictes    │
+└───────────────────────────────┘       └───────────────────────────────┘
+
+3. Rôles et Responsabilités des Composants
+A. DeepSeek Harness (La Couche d'Orchestration & Routage)
+⚬ Découverte dynamique : Identification des plugins et capacités disponibles sans modifier un graphe statique.
+⚬ Coordination événementielle : Routage des requêtes utilisateur, gestion de la mémoire de session haut niveau, et passage de relais (handoffs).
+⚬ Isolation : Découplage complet entre l'interface utilisateur et le moteur d'exécution.
+B. Les Plugins Bridge (La Passerelle)
+⚬ Implémentés au sein de DeepSeek Harness.
+⚬ Traduisent les événements du harness en requêtes HTTP (Endpoints LangGraph /threads/{id}/runs) ou en messages formatés selon le standard A2A.
+⚬ Gèrent les identifiants de corrélation (thread_id) pour assurer la persistance et la continuité des sessions.
+C. LangGraph (Le Moteur d'Exécution Métier)
+⚬ Agit comme un ensemble de Sub-Agents / Workers spécialisés.
+⚬ Exécute les graphes d'états (StateGraphs) complexes avec garantie de déterminisme, conformité bancaire et gestion des points de contrôle (checkpoints).
+⚬ Renvoie des résultats structurés aux plugins sans chercher à orchestrer l'ensemble des systèmes externes.
+4. Spécifications Attendues pour l'Implémentation
+1. Architecture du Plugin DeepSeek Harness : ⚬ Doit être développé selon l'interface de plugin de DeepSeek Harness. ⚬ Doit exposer une configuration permettant de renseigner l'URL de base de LangGraph Server, le token d'authentification et l'assistant_id cible.
+2. Gestion de l'Asynchronisme : ⚬ Utilisation d'un client HTTP asynchrone (ex. httpx en Python) pour ne pas bloquer l'Event Loop du harness. ⚬ Gestion propre des timeouts et des retours d'erreur (si l'agent LangGraph échoue ou rejette la tâche).
+3. Persistance & Traçabilité : ⚬ Mapper l'identifiant de conversation du harness sur le thread_id LangGraph.
+4. Évolutivité A2A : ⚬ Prévoir une structure modulaire permettant de passer d'un appel direct REST /runs à un protocole A2A dès la standardisation des manifestes d'agents.
+5. Livrables Attendus
+⚬ Le code source du Plugin Bridge pour DeepSeek Harness.
+⚬ Un fichier de configuration type (config.json ou variables d'environnement) avec les paramètres de connexion à l'Agentic Platform.
+⚬ Un script de test de bout en bout validant le cycle :  $$\text{Événement Harness} \longrightarrow \text{Exécution LangGraph} \longrightarrow \text{Réponse au Harness}$$
+Avez-vous besoin d'ajuster une section particulière de ce document avant de le transmettre ?
