@@ -1,5 +1,8 @@
-HOTSPOT_PRET=oui (IPv6 uniquement / CLAT46, pas d'IPv4 DHCP sur en0)
-UTILISATEUR=vinh
-IPV6_MAC_PERSO=2a01:cb06:d014:ffc1:1818:1a54:df03:31db
+Erreur obtenue lors de l'exécution de la sonde :
 
+text
+curl: (7) Failed to connect to 172.20.10.3 port 18765 after 1 ms: Couldn't connect to server
+HTTP_STATUS:000
+
+(Note : la sonde ouverte à 15:13 pour 60 secondes avait peut-être déjà expiré à 15:15, et/ou comme ce Mac perso est en CLAT46 IPv6-only sans adresse 172.20.10.x, la requête vers l'IPv4 privée 172.20.10.3 échoue immédiatement.)
 
